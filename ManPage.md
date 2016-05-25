@@ -5,7 +5,7 @@ NAME
      logwarn -- utility for finding interesting messages in log files
 
 SYNOPSIS
-     logwarn [-achlnpqvz] [-d dir | -f file] [-m firstpat] [-r sufpat]
+     logwarn [-achlnpqRvz] [-d dir | -f file] [-m firstpat] [-r sufpat]
              [-L maxlines] [-M maxprint] [-N maxerrors] logfile [!]pattern ...
 
      logwarn -i [-d dir | -f file] logfile
@@ -32,7 +32,7 @@ DESCRIPTION
      logwarn will find messages in log files that have been rotated (and possibly
      compressed) since the previous invocation, as long as the rotated file has a
      name equal to logfile followed by a suffix matching the rotated log file suf-
-     fix pattern (see the -r flag below).
+     fix pattern (see the -r and -R flags below).
 
      By default, each line in the log file is considered to be a separate log mes-
      sage.  Log messages spanning multiple lines are supported with the use of the
@@ -134,11 +134,17 @@ OPTIONS
              When logwarn detects that a log file has been rotated, it searches for
              the rotated log file by finding files in the same directory that have
              the same name as logfile plus a suffix matching the rotated log file
-             suffix pattern (when multiple files match, the first one in sorting
-             order is chosen).
+             suffix pattern.
 
              The default rotated log file suffix pattern is
              ^(-[[:digit:]]{8}|\.[01])(\.(gz|xz|bz2))?$
+
+     -R      When multiple files match the rotated log file suffix pattern, norally
+             the first one in sorting order is chosen.  When this flag is given,
+             the last one is chosen instead.
+
+             This option is appropriate when the suffix is formatted as a time-
+             stamp.
 
      -v      Output version information and exit.
 
