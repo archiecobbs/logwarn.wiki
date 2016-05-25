@@ -1,11 +1,12 @@
 The latest release of **logwarn** is available here:
 
-* [logwarn-1.0.11.tar.gz](https://s3.amazonaws.com/archie-public/logwarn/logwarn-1.0.11.tar.gz)
+* [logwarn-1.0.12.tar.gz](https://s3.amazonaws.com/archie-public/logwarn/logwarn-1.0.12.tar.gz)
 
 [Click here for change history](https://raw.githubusercontent.com/archiecobbs/logwarn/master/CHANGES).
 
 Previous releases:
 
+* [logwarn-1.0.11.tar.gz](https://s3.amazonaws.com/archie-public/logwarn/logwarn-1.0.11.tar.gz)
 * [logwarn-1.0.10.tar.gz](https://s3.amazonaws.com/archie-public/logwarn/logwarn-1.0.10.tar.gz)
 * [logwarn-1.0.9.tar.gz](https://s3.amazonaws.com/archie-public/logwarn/logwarn-1.0.9.tar.gz)
 * [logwarn-1.0.8.tar.gz](https://s3.amazonaws.com/archie-public/logwarn/logwarn-1.0.8.tar.gz)
