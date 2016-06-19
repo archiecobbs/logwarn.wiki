@@ -6,7 +6,8 @@ NAME
 
 SYNOPSIS
      logwarn [-achlnpqRvz] [-d dir | -f file] [-m firstpat] [-r sufpat]
-             [-L maxlines] [-M maxprint] [-N maxerrors] logfile [!]pattern ...
+             [-L maxlines] [-M maxprint] [-N maxerrors] logfile [-T num/secs]
+             [!]pattern ...
 
      logwarn -i [-d dir | -f file] logfile
 
@@ -146,6 +147,25 @@ OPTIONS
              This option is appropriate when the suffix is formatted as a time-
              stamp.
 
+     -T      Suppress output until num matching lines appear within a secs second
+             interval.
+
+             This flag comes after the logfile.  Each time it occurs, it applies to
+             all subsequent patterns, or up until the next occurrence.  Use -T 1/0
+             to revert to normal behavior, in which every matching occurrence is
+             reported.
+
+             The affected patterns are treated as a single group for counting pur-
+             poses, i.e., a single counter tracks lines matching any of the pat-
+             terns.  When the last of num matching lines is seen in a secs second
+             window, it is printed, and the associated tracking is reset, so at
+             least another num lines must be seen before another match is printed.
+
+             Note that the calculated timing of occurrences is whenever logwarn
+             reads the file.  Therefore logwarn should be invoked more frequently
+             than your smallest secs time interval, to provide the required time
+             resolution.
+
      -v      Output version information and exit.
 
      -z      Always start reading from the beginning of the file, even if the state
@@ -205,7 +225,13 @@ EXAMPLES
 
           Show lines not containing `retrying' but containing `ERROR', as well as
           any subsequent lines in a multi-line log message, assuming the `myprog: '
-          prefix marks the start of each new log message.
+          prefix marks the start of each new log message.  For example:
+
+     logwarn /var/log/warn -T 3/60 pat1 -T 10/300 pat2 pat3
+
+          Match three or more occurrences of pat1 within a one minute interval, or
+          ten or more occurrences of either pat2 or pat3 within a five minute
+          interval.
 
 RETURN VALUES
      logwarn exits with one of the following values:
