@@ -94,6 +94,9 @@ OPTIONS
              Multi-line mode will work correctly even if a message crosses a log
              file rotation boundary.
 
+             Be careful with this flag: if you get the pattern wrong, it's possible
+             nothing will ever match.
+
      -M      Output at most maxprint log messages; log messages beyond this limit
              are processed normally but their output is suppressed.
 
@@ -225,7 +228,7 @@ EXAMPLES
 
           Show lines not containing `retrying' but containing `ERROR', as well as
           any subsequent lines in a multi-line log message, assuming the `myprog: '
-          prefix marks the start of each new log message.  For example:
+          prefix marks the start of each new log message.
 
      logwarn /var/log/warn -T 3/60 pat1 -T 10/300 pat2 pat3
 
